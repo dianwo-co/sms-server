@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
 import { fail, success } from './lib/response'
+import { tokenMiddleware } from './middleware/token'
 import phoneOtpRouter from './routes/phone-otp'
 
 export const createApp = () => {
@@ -13,6 +14,7 @@ export const createApp = () => {
     success(res)
   })
 
+  app.use('/api/v0', tokenMiddleware)
   app.use('/api/v0/auth/phone-otp', phoneOtpRouter)
 
   app.use((_, res) => {

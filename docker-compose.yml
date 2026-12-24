@@ -7,6 +7,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: '9899'
+      TOKEN: ${TOKEN:-}
 
       ALIBABA_CLOUD_ACCESS_KEY_ID: ${ALIBABA_CLOUD_ACCESS_KEY_ID:-}
       ALIBABA_CLOUD_ACCESS_KEY_SECRET: ${ALIBABA_CLOUD_ACCESS_KEY_SECRET:-}
