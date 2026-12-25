@@ -7,6 +7,15 @@ import phoneOtpRouter from './routes/phone-otp'
 
 export const createApp = () => {
   const app = express()
+  app.use((req, res, next) => {
+    const startedAt = Date.now()
+    res.on('finish', () => {
+      console.log(
+        `[http] ${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - startedAt}ms`
+      )
+    })
+    next()
+  })
   app.use(express.json({ limit: '100kb' }))
   app.use(cors())
 
